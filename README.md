@@ -2,38 +2,13 @@
 
 让 AI 在指定的 Windows 窗口点击、悬停或输入文字，同时你可以继续在另一个窗口工作。程序以本地 MCP 服务运行，向目标窗口或原生编辑框定向发送输入。青蓝色箭头会标出 AI 的操作位置，输入时整支箭头缓缓发光，点击时箭尖会扩散一圈柔光。
 
-## 下载与连接
+## 从 GitHub 安装
 
-1. 在要操作的 **Windows x64** 电脑上[下载通用版 ZIP](https://raw.githubusercontent.com/Yck0701/independent-input/main/release/1.0.10/independent-input-windows-x64.zip) 并解压，例如解压到 `C:\AI\independent-input`。
-2. 在同一 Windows 桌面会话的 AI 客户端中添加本地 MCP 服务，传输方式选 **stdio**。启动命令填解压目录中 `native\IndependentInputMcp.exe` 的绝对路径，参数留空。服务由客户端启动。
-3. 连接后，先发送「用 independent-input 列出记事本窗口，只返回标题，等我指定要操作哪一个」。确认窗口后，可以说「在这个窗口的正文末尾输入『测试完成』，读回文字核对，让我继续在当前窗口打字」。
+适用于 **Windows x64**，需要一个能启动本地 MCP 服务的 AI 客户端。下载预编译包、解压并连接客户端即可使用。
 
-### Claude Desktop
+**[下载安装包（1.0.10，Windows x64）](https://raw.githubusercontent.com/Yck0701/independent-input/05600b52d25882cdcbef8a103c854343ec049a3a/release/1.0.10/independent-input-windows-x64.zip)** · **[新手安装教程](INSTALL.md)**
 
-在设置的开发者选项中编辑 MCP 配置，把下面的条目合并到已有的 `mcpServers` 中。改成实际解压路径，保存并重启客户端。[本地 MCP 配置说明](https://modelcontextprotocol.io/quickstart/user)
-
-```json
-{
-  "mcpServers": {
-    "independent-input": {
-      "command": "C:\\AI\\independent-input\\native\\IndependentInputMcp.exe",
-      "args": []
-    }
-  }
-}
-```
-
-### Codex CLI
-
-在本机 Windows 版 Codex 使用的 PowerShell 中运行，路径按实际位置填写。
-
-```powershell
-codex mcp add independent-input -- "C:\AI\independent-input\native\IndependentInputMcp.exe"
-```
-
-### VS Code / GitHub Copilot
-
-在命令面板运行 `MCP: Add Server`，选择 **Command (stdio)**，填写 EXE 的绝对路径，服务名用 `independent-input`。其他能启动本地 stdio MCP 的 AI 客户端也可以使用同一个程序。仅提供云端连接的聊天页面需要支持本机进程的客户端或桥接工具。[VS Code 配置说明](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+教程包含 Claude Desktop、Codex CLI 和 VS Code / GitHub Copilot 的配置步骤。连接后，发送「请调用 independent-input 的 demo 工具打开演示窗口」，就能看到 AI 光标移动、点击和打字。
 
 ## 输入与核对
 
