@@ -1,0 +1,7 @@
+{
+  "id": "yuanchenkai.independent-input",
+  "version": "1.0.10",
+  "transport": "stdio",
+  "platform": "windows-x64",
+  "command": "native/IndependentInputMcp.exe"
+}
